@@ -18,6 +18,23 @@ Connect your GitHub account once—GitPulse automatically discovers all accessib
 
 ---
 
+## Quick Start (One-Line Command)
+
+Start both the FastAPI backend and Vite frontend together:
+
+- **macOS / Linux**:
+  ```bash
+  ./start.sh
+  ```
+- **Windows**:
+  ```bat
+  start.bat
+  ```
+
+Then open `http://127.0.0.1:5173` and click **Setup & Connect GitHub (1-Click)** directly from the dashboard.
+
+---
+
 ## Local Development Setup
 
 ### 1. Create a GitHub App
