@@ -14,6 +14,7 @@ from app.routers import (
     auth,
     commits,
     dashboard,
+    extension,
     issues,
     notifications,
     pull_requests,
@@ -41,9 +42,15 @@ app = FastAPI(
     dependencies=[Depends(rate_limit_dependency)],
 )
 
+cors_origins = [settings.frontend_url]
+if not settings.is_production:
+    for dev_origin in ("http://127.0.0.1:5173", "http://localhost:5173"):
+        if dev_origin not in cors_origins:
+            cors_origins.append(dev_origin)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.frontend_url],
+    allow_origins=cors_origins,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["Content-Type", "Authorization"],
@@ -79,3 +86,4 @@ app.include_router(search.router)
 app.include_router(notifications.router)
 app.include_router(sync.router)
 app.include_router(webhooks.router)
+app.include_router(extension.router)

@@ -14,6 +14,7 @@ import { RepositoryDetailPage } from "./pages/RepositoryDetailPage";
 import { IssuesPage } from "./pages/IssuesPage";
 import { ReleasesPage } from "./pages/ReleasesPage";
 import { AnalyticsPage } from "./pages/AnalyticsPage";
+import { ExtensionPage } from "./pages/ExtensionPage";
 import { SettingsPage } from "./pages/SettingsPage";
 
 function AppRoutes() {
@@ -45,6 +46,7 @@ function AppRoutes() {
         <Route path="/issues" element={<IssuesPage />} />
         <Route path="/releases" element={<ReleasesPage />} />
         <Route path="/analytics" element={<AnalyticsPage />} />
+        <Route path="/extension" element={<ExtensionPage />} />
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

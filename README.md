@@ -15,6 +15,19 @@ Connect your GitHub account once—GitPulse automatically discovers all accessib
 - **GitHub Actions Monitor**: Track workflow runs, job statuses, execution durations, recent failures, and re-run failed jobs.
 - **Developer Analytics**: Daily/weekly/monthly commit charts, weekday & hour heatmaps, language distribution, PR merge rate & average merge time, and Actions success rate.
 - **Live Activity & Notifications**: Signature-verified (`X-Hub-Signature-256`) webhook receiver with `X-GitHub-Delivery` deduplication and Supabase Realtime UI updates.
+- **Browser Extension (Chrome / Edge / Brave)**: Manifest V3 extension with live unread notification badge, GitHub.com repository context banner, and quick Overview/Commits/PRs/Actions popup.
+
+---
+
+## Browser Extension Download & Install
+
+- **Direct Download from GitHub**: [**Download gitpulse-extension.zip**](https://github.com/srj7042/GitPulse/raw/main/downloads/gitpulse-extension.zip)
+- **Or from your GitPulse Dashboard**: Open the **Extension** tab in the sidebar and click **Download Extension (.zip)**.
+
+### Install in Chrome / Edge / Brave
+1. Unzip `gitpulse-extension.zip` (or use the [`extension/`](extension) folder directly).
+2. Open `chrome://extensions` (or `edge://extensions`) and enable **Developer mode**.
+3. Click **Load unpacked** and select the unzipped folder.
 
 ---
 

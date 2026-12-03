@@ -20,6 +20,14 @@ if [ ! -d "$ROOT_DIR/frontend/node_modules" ]; then
   (cd "$ROOT_DIR/frontend" && npm install)
 fi
 
+if lsof -iTCP:8000 -sTCP:LISTEN -t >/dev/null 2>&1; then
+  BLOCKING_PID=$(lsof -iTCP:8000 -sTCP:LISTEN -t | head -n 1)
+  echo "ERROR: Port 8000 is already in use by PID $BLOCKING_PID:"
+  ps -p "$BLOCKING_PID" -o pid,command=
+  echo "Stop it first (e.g. kill -9 $BLOCKING_PID) and re-run ./start.sh"
+  exit 1
+fi
+
 cleanup() {
   echo ""
   echo "Stopping GitPulse..."

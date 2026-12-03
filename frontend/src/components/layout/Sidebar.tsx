@@ -11,6 +11,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   PlayCircle,
+  Puzzle,
   Settings,
   Tag,
   X,
@@ -27,6 +28,7 @@ const NAV_ITEMS = [
   { to: "/issues", label: "Issues", icon: CircleDot },
   { to: "/releases", label: "Releases", icon: Tag },
   { to: "/analytics", label: "Analytics", icon: BarChart3 },
+  { to: "/extension", label: "Extension", icon: Puzzle },
   { to: "/settings", label: "Settings", icon: Settings },
 ];
 

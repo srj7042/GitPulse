@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>GitPulse</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <img src="icons/icon48.png" alt="GitPulse" class="logo" />
+          <div>
+            <div class="title">GitPulse</div>
+            <div id="user-subtitle" class="subtitle">Checking connection...</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-sync" class="icon-btn" title="Sync now">Sync</button>
+          <button id="btn-open-app" class="icon-btn primary" title="Open Dashboard">Open</button>
+          <button id="btn-settings" class="icon-btn" title="Extension Settings">⚙</button>
+        </div>
+      </header>
+
+      <div id="repo-context-banner" class="context-banner hidden"></div>
+
+      <div id="settings-panel" class="panel hidden">
+        <div class="section-title">Extension Server URLs</div>
+        <label class="field-label">Backend API URL</label>
+        <input id="input-api-url" type="url" placeholder="http://127.0.0.1:8000" />
+        <label class="field-label">Frontend Dashboard URL</label>
+        <input id="input-app-url" type="url" placeholder="http://127.0.0.1:5173" />
+        <div class="btn-row">
+          <button id="btn-save-settings" class="btn primary">Save</button>
+          <button id="btn-close-settings" class="btn">Cancel</button>
+        </div>
+      </div>
+
+      <div id="auth-empty" class="panel hidden">
+        <div class="empty-title">Not connected to GitPulse</div>
+        <p class="empty-desc">
+          Sign in on your GitPulse dashboard to stream live commits, PRs, Actions, and alerts here.
+        </p>
+        <button id="btn-connect-dashboard" class="btn primary full">Open GitPulse &amp; Connect</button>
+      </div>
+
+      <div id="main-content" class="hidden">
+        <nav class="tabs">
+          <button class="tab active" data-tab="overview">Overview</button>
+          <button class="tab" data-tab="commits">Commits</button>
+          <button class="tab" data-tab="prs">PRs &amp; CI</button>
+          <button class="tab" data-tab="alerts">Alerts</button>
+        </nav>
+
+        <section id="tab-overview" class="tab-body"></section>
+        <section id="tab-commits" class="tab-body hidden"></section>
+        <section id="tab-prs" class="tab-body hidden"></section>
+        <section id="tab-alerts" class="tab-body hidden"></section>
+      </div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

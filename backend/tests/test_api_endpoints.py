@@ -116,3 +116,16 @@ def test_disconnect_revokes_access_and_clears_session(
     auth_client.cookies.clear()
     after = auth_client.get("/api/repositories")
     assert after.status_code == 401
+
+
+def test_extension_download_returns_valid_zip(client):
+    import io, zipfile
+
+    resp = client.get("/api/extension/download")
+    assert resp.status_code == 200
+    assert resp.headers["content-type"] == "application/zip"
+    with zipfile.ZipFile(io.BytesIO(resp.content)) as zf:
+        names = zf.namelist()
+        assert "manifest.json" in names
+        assert "popup.html" in names
+        assert "background.js" in names
